@@ -71,16 +71,27 @@ type WorktreeEntry struct {
 	CardID string `json:"card_id"`
 }
 
+type RunContext struct {
+	Kind   string            `json:"kind,omitempty"`
+	Path   string            `json:"path,omitempty"`
+	Branch string            `json:"branch,omitempty"`
+	Base   string            `json:"base,omitempty"`
+	Label  string            `json:"label,omitempty"`
+	Env    map[string]string `json:"env,omitempty"`
+	Meta   map[string]string `json:"meta,omitempty"`
+}
+
 type Card struct {
-	ID        string    `json:"id"`
-	Title     string    `json:"title"`
-	Body      string    `json:"body,omitempty"`
-	Column    string    `json:"column"`
-	Priority  string    `json:"priority,omitempty"`
-	Labels    []string  `json:"labels,omitempty"`
-	Issue     *IssueRef `json:"issue,omitempty"`
-	CreatedAt string    `json:"created_at"`
-	UpdatedAt string    `json:"updated_at"`
+	ID        string      `json:"id"`
+	Title     string      `json:"title"`
+	Body      string      `json:"body,omitempty"`
+	Column    string      `json:"column"`
+	Priority  string      `json:"priority,omitempty"`
+	Labels    []string    `json:"labels,omitempty"`
+	Issue     *IssueRef   `json:"issue,omitempty"`
+	Context   *RunContext `json:"context,omitempty"`
+	CreatedAt string      `json:"created_at"`
+	UpdatedAt string      `json:"updated_at"`
 }
 
 type CardSucceeded struct {
